@@ -104,6 +104,29 @@
   .record .ivy{margin-top:20px;padding-top:26px;border-top:1px solid rgba(156,196,228,.3);font-family:var(--serif);font-weight:400;font-size:clamp(16px,2.2vw,22px);color:var(--sky-soft);}
   .record .ivy b{color:var(--white);font-weight:500;}
 
+  /* ===== WHERE THEY'RE GOING (destinations) : light panel ===== */
+  .dest{background:linear-gradient(180deg,#EAF2FA 0%,#DCE9F5 100%);color:var(--navy);}
+  .dest .kick{color:#3f6fa0;}
+  .dest h2{font-family:var(--serif);font-weight:330;font-size:clamp(34px,6vw,72px);line-height:1;color:var(--navy);margin:20px 0 0;}
+  .dest-lede{font-family:var(--serif);font-weight:360;font-size:clamp(16px,2vw,20px);line-height:1.6;color:#33465f;max-width:66ch;margin:22px 0 0;}
+  .dest-lede b{color:var(--navy);font-weight:600;}
+  .ivy-hero{margin-top:6vh;padding:34px 0;border-top:1px solid rgba(10,28,56,.2);border-bottom:1px solid rgba(10,28,56,.2);}
+  .ivy-label{font-family:var(--sans);font-weight:700;font-size:clamp(11px,1.4vw,14px);letter-spacing:.3em;text-transform:uppercase;color:#3f6fa0;margin-bottom:18px;}
+  .ivy-names{display:flex;flex-wrap:wrap;gap:14px 40px;}
+  .ivy-name{font-family:var(--serif);font-weight:400;font-size:clamp(26px,4vw,52px);line-height:1.05;color:var(--navy);letter-spacing:-.01em;}
+  .ivy-name:not(:last-child)::after{content:"·";color:#3f6fa0;margin-left:40px;opacity:.7;}
+  .dest-grid{columns:3 260px;column-gap:34px;margin-top:6vh;}
+  .dest-block{break-inside:avoid;margin-bottom:34px;display:inline-block;width:100%;}
+  .dest-cat{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#2f6096;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(10,28,56,.18);display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
+  .dest-cat .dest-count{font-family:var(--serif);font-weight:320;font-size:20px;color:#3f6fa0;letter-spacing:0;text-transform:none;}
+  .dest-list{list-style:none;margin:0;padding:0;}
+  .dest-list li{font-family:var(--serif);font-weight:420;font-size:clamp(13px,1.5vw,15.5px);line-height:1.72;color:#3a465e;}
+  .dest-block.hbcu .dest-cat{color:var(--navy);}
+  .dest-block.hbcu .dest-cat .dest-count{color:#2f6096;}
+  .dest-block.hbcu .dest-list li{color:#243349;}
+  @media(max-width:900px){.dest-grid{columns:2 200px;}}
+  @media(max-width:560px){.dest-grid{columns:1;}.ivy-name:not(:last-child)::after{display:none;}}
+
   /* ===== TRAJECTORY ===== */
   .traj{background:var(--navy-deep);align-items:center;text-align:center;}
   .traj .kick{margin-bottom:24px;}
@@ -179,7 +202,13 @@
   .qb .cmp .val{font-family:var(--serif);font-weight:400;font-size:clamp(18px,2.2vw,24px);color:var(--white);min-width:28px;text-align:right;}
   .qb .cmp.lead .val{font-size:clamp(24px,3vw,34px);color:var(--sky);}
   .qb .fine{font-family:var(--sans);font-size:9px;line-height:1.7;color:var(--slate-2);margin-top:36px;max-width:90ch;}
-  @media(max-width:820px){.qb .top{grid-template-columns:1fr;gap:10px;}.qb .cmp{grid-template-columns:110px 1fr auto;gap:12px;}}
+  .more-scholars{margin-top:6vh;}
+  .more-scholars .ms-lead{font-family:var(--serif);font-weight:380;font-size:clamp(15px,1.9vw,19px);line-height:1.55;color:var(--sky-soft);max-width:62ch;margin-bottom:26px;}
+  .more-scholars .ms-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:920px;}
+  .more-scholars .ms-card{background:var(--navy-panel);border:1px solid rgba(156,196,228,.2);border-radius:12px;padding:24px 22px;}
+  .more-scholars .ms-name{font-family:var(--serif);font-weight:400;font-size:clamp(19px,2.4vw,26px);color:var(--white);}
+  .more-scholars .ms-note{font-family:var(--serif);font-weight:380;font-size:clamp(13px,1.5vw,15px);line-height:1.5;color:var(--slate);margin-top:12px;}
+  @media(max-width:820px){.qb .top{grid-template-columns:1fr;gap:10px;}.qb .cmp{grid-template-columns:110px 1fr auto;gap:12px;}.more-scholars .ms-row{grid-template-columns:1fr;gap:14px;}}
 
   /* ===== SCHOLARS (val/sal) ===== */
   .scholars{background:var(--navy);}
@@ -435,7 +464,127 @@
     <div class="statline"><div class="lab rl">Scholarships Awarded</div><div class="num"><small>$</small><span data-count="5.83" data-dec="2">0</span><small>M</small></div></div>
     <div class="statline"><div class="lab rl">HBCU Acceptances<span class="note">A proud, continuing tradition.</span></div><div class="num" data-count="91">0</div></div>
     <div class="statline"><div class="lab rl">Advanced Placement Courses</div><div class="num" data-count="14">0</div></div>
-    <div class="ivy r">Students admitted to the <b>Ivy League</b> and other highly selective universities.</div>
+    <div class="ivy r">Students admitted to the <b>Ivy League</b> and, over the last six years, to more than seventy colleges and universities nationwide.</div>
+  </div>
+</section>
+
+<!-- WHERE THEY'RE GOING -->
+<section class="dest panel">
+  <div class="kick r d1">Six Years of Acceptances</div>
+  <h2 class="r d2">Where our students<br>have gotten in.</h2>
+  <p class="dest-lede r d3">Over the last six years, our students have earned admission to more than seventy colleges and universities across the country, from the Ivy League to the nation's leading HBCUs, top liberal arts colleges, and major research universities. This is the map of where Collegiate takes you.</p>
+
+  <div class="ivy-hero r d3">
+    <div class="ivy-label">The Ivy League</div>
+    <div class="ivy-names">
+      <span class="ivy-name">Cornell University</span>
+      <span class="ivy-name">Princeton University</span>
+      <span class="ivy-name">University of Pennsylvania</span>
+    </div>
+  </div>
+
+  <div class="dest-grid">
+      <div class="dest-block r d3">
+        <div class="dest-cat">Top Liberal Arts Colleges<span class="dest-count">8</span></div>
+        <ul class="dest-list">
+        <li>Amherst College</li>
+        <li>Colgate University</li>
+        <li>Franklin &amp; Marshall College</li>
+        <li>Grinnell College</li>
+        <li>Juniata College</li>
+        <li>Muhlenberg College</li>
+        <li>Smith College</li>
+        <li>Washington College</li>
+        </ul>
+      </div>
+      <div class="dest-block r d4">
+        <div class="dest-cat">Nationally Selective Private Universities<span class="dest-count">11</span></div>
+        <ul class="dest-list">
+        <li>Boston College</li>
+        <li>Boston University</li>
+        <li>Brandeis University</li>
+        <li>Case Western Reserve University</li>
+        <li>Georgetown University</li>
+        <li>Northeastern University</li>
+        <li>Syracuse University</li>
+        <li>University of Notre Dame</li>
+        <li>University of Rochester</li>
+        <li>Villanova University</li>
+        <li>Wake Forest University</li>
+        </ul>
+      </div>
+      <div class="dest-block r d5">
+        <div class="dest-cat">National STEM &amp; Engineering Leaders<span class="dest-count">4</span></div>
+        <ul class="dest-list">
+        <li>New Jersey Institute of Technology</li>
+        <li>Rensselaer Polytechnic Institute</li>
+        <li>Rochester Institute of Technology</li>
+        <li>Stevens Institute of Technology</li>
+        </ul>
+      </div>
+      <div class="dest-block r d6">
+        <div class="dest-cat">Leading Public Research Universities<span class="dest-count">17</span></div>
+        <ul class="dest-list">
+        <li>George Mason University</li>
+        <li>Georgia State University</li>
+        <li>Iowa State University</li>
+        <li>Kansas State University</li>
+        <li>Louisiana State University</li>
+        <li>Miami University (Ohio)</li>
+        <li>Pennsylvania State University</li>
+        <li>Rutgers University-New Brunswick</li>
+        <li>Texas State University</li>
+        <li>University at Albany (SUNY)</li>
+        <li>University at Buffalo (SUNY)</li>
+        <li>University of Connecticut</li>
+        <li>University of Maine</li>
+        <li>University of New Hampshire</li>
+        <li>University of Pittsburgh</li>
+        <li>University of Rhode Island</li>
+        <li>West Virginia University</li>
+        </ul>
+      </div>
+      <div class="dest-block hbcu r d6">
+        <div class="dest-cat">Leading Historically Black Colleges &amp; Universities (HBCUs)<span class="dest-count">22</span></div>
+        <ul class="dest-list">
+        <li>Bowie State University</li>
+        <li>Cheyney University of Pennsylvania</li>
+        <li>Clark Atlanta University</li>
+        <li>Coppin State University</li>
+        <li>Delaware State University</li>
+        <li>Fayetteville State University</li>
+        <li>Hampton University</li>
+        <li>Howard University</li>
+        <li>Lincoln University (PA)</li>
+        <li>Morehouse College</li>
+        <li>Morgan State University</li>
+        <li>Norfolk State University</li>
+        <li>North Carolina A&amp;T State University</li>
+        <li>North Carolina Central University</li>
+        <li>South Carolina State University</li>
+        <li>Tuskegee University</li>
+        <li>University of Maryland Eastern Shore</li>
+        <li>Virginia State University</li>
+        <li>Virginia Union University</li>
+        <li>West Virginia State University</li>
+        <li>Winston-Salem State University</li>
+        <li>Xavier University of Louisiana</li>
+        </ul>
+      </div>
+      <div class="dest-block r d6">
+        <div class="dest-cat">Distinguished Colleges &amp; Universities<span class="dest-count">9</span></div>
+        <ul class="dest-list">
+        <li>American University</li>
+        <li>Bentley University</li>
+        <li>Drexel University</li>
+        <li>Temple University</li>
+        <li>The Catholic University of America</li>
+        <li>The College of New Jersey</li>
+        <li>Thomas Jefferson University</li>
+        <li>University of San Francisco</li>
+        <li>Xavier University (Ohio)</li>
+        </ul>
+      </div>
   </div>
 </section>
 
@@ -520,7 +669,16 @@
     <div class="cmp"><div class="who">Science Park HS</div><div class="track"><div class="fill" data-w="50"></div></div><div class="val">3</div></div>
     <div class="cmp"><div class="who">Technology HS</div><div class="track"><div class="fill" data-w="50"></div></div><div class="val">3</div></div>
   </div>
-  <div class="fine r d5">Figures reflect publicly announced QuestBridge Match recipients. Collegiate: Class of 2026 (6). Peer figures: publicly reported 2025 Match cohorts at Science Park High School (3) and Technology High School (3). For added context, 2024 publicly announced Match recipients included Bard High School Early College (1) and Science Park High School (1). Comparison is illustrative and not a ranking.</div>
+  <div class="more-scholars r d5">
+    <div class="ms-lead">And QuestBridge is only part of the story. Our scholars also earned some of the most competitive awards in the country:</div>
+    <div class="ms-row">
+      <div class="ms-card"><div class="ms-name">Gates Scholars</div><div class="ms-note">The Gates Scholarship, a highly selective, full-cost award for exceptional minority students.</div></div>
+      <div class="ms-card"><div class="ms-name">Cooperman Scholars</div><div class="ms-note">The Cooperman College Scholars program, supporting high-achieving New Jersey students through college.</div></div>
+      <div class="ms-card"><div class="ms-name">Posse Scholars</div><div class="ms-note">The Posse Foundation, a full-tuition leadership scholarship at top partner colleges nationwide.</div></div>
+    </div>
+  </div>
+
+  <div class="fine r d6">Figures reflect publicly announced QuestBridge Match recipients. Collegiate: Class of 2026 (6). Peer figures: publicly reported 2025 Match cohorts at Science Park High School (3) and Technology High School (3). For added context, 2024 publicly announced Match recipients included Bard High School Early College (1) and Science Park High School (1). Comparison is illustrative and not a ranking.</div>
 </section>
 
 <!-- THE SCHOLARS (val / sal) -->
